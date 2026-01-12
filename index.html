@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- DIFFERENT THEME: MODERN TEAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Verdana', sans-serif; }
+        
+        body { background: #f0f2f5; color: #333; }
+        
+        /* HEADER: Clean & Centered */
+        #header { width: 100%; height: 100vh; background: #008080; display: flex; align-items: center; justify-content: center; text-align: center; }
+        
+        .container { padding: 10px 10%; width: 100%; }
+        
+        /* NAVIGATION: Floating White Box */
+        nav { 
+            position: absolute; top: 0; left: 0; width: 100%; 
+            padding: 20px 10%; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 24px; font-weight: bold; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 2px; }
+        nav ul li { display: inline-block; list-style: none; margin: 10px 20px; }
+        nav ul li a { color: #fff; text-decoration: none; font-size: 16px; opacity: 0.8; }
+        nav ul li a:hover { opacity: 1; text-decoration: underline; } 
+
+        /* HERO TEXT: Simple & Direct */
+        .header-text h1 { font-size: 70px; margin-bottom: 20px; color: #fff; }
+        .header-text p { font-size: 24px; color: #e0ffff; letter-spacing: 1px; }
+
+        /* ABOUT SECTION */
+        #about { padding: 100px 0; background: #fff; }
+        .row { display: flex; justify-content: space-between; flex-wrap: wrap; }
+        
+        /* IMAGE STYLE: Circular */
+        .about-col-1 { flex-basis: 35%; display: flex; justify-content: center; }
+        .about-col-1 img { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 5px solid #008080; }
+        
+        .about-col-2 { flex-basis: 60%; }
+        .sub-title { font-size: 40px; font-weight: 600; color: #008080; margin-bottom: 20px; }
+        
+        /* TABS: Boxed Style */
+        .tab-titles { display: flex; margin: 20px 0 40px; border-bottom: 2px solid #ddd; }
+        .tab-links { 
+            margin-right: 20px; font-size: 16px; font-weight: bold; cursor: pointer; 
+            padding: 10px 20px; color: #555; 
+        }
+        /* Active Tab Color */
+        .tab-links.active-link { background: #008080; color: #fff; border-radius: 5px 5px 0 0; }
+        
+        /* TAB CONTENT */
+        .tab-contents { display: none; }
+        .tab-contents.active-tab { display: block; }
+        .tab-contents ul li { list-style: none; margin: 15px 0; font-size: 16px; }
+        .tab-contents ul li span { color: #008080; font-weight: bold; font-size: 14px; display: block; margin-bottom: 5px; }
+
+        /* CONTACT SECTION */
+        #contact { padding: 80px 0; background: #222; color: #fff; text-align: center; }
+        .contact-list { margin-top: 40px; }
+        .contact-list p { margin: 15px 0; font-size: 18px; }
+        .contact-list i { color: #00ced1; margin-right: 10px; }
+        .contact-list a { color: #fff; text-decoration: none; }
+
+        /* MOBILE RESPONSIVE */
+        @media only screen and (max-width: 600px) {
+            .header-text h1 { font-size: 40px; }
+            .about-col-1 img { width: 200px; height: 200px; margin-bottom: 20px; }
+            .about-col-1, .about-col-2 { flex-basis: 100%; text-align: center; }
+            .tab-titles { flex-wrap: wrap; justify-content: center; }
+            .tab-links { margin: 5px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header">
+        <nav>
+            <a href="#" class="logo">Home</a>
+            <ul>
+                <li><a href="#header">Home</a></li>
+                <li><a href="#about">Profile</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-text">
+            <h1>Nithish S S</h1>
+            <p>An engineering student</p>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="image.png" alt="Profile Photo"> 
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">Professional Profile</h1>
+                    <p>I am a B.E. Computer Science Engineering student passionate about technology and coding</p>
+
+                    <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab('experience')">Experience</p>
+                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                        <p class="tab-links" onclick="opentab('achievements')">Achievements</p>
+                        <p class="tab-links" onclick="opentab('certificates')">Certificates</p>
+                    </div>
+
+                    <div class="tab-contents active-tab" id="experience">
+                        <ul>
+                            <li><span>2025 - Present</span><br>Internship at IQmath technology</li>
+                            
+                        </ul>
+                    </div>
+
+                    <div class="tab-contents" id="education">
+                        <ul>
+                            <li><span>2024 - 2028</span><br>BE Cse-St Joseph College Of Engineering</li>
+                            <li><span>2022 - 2024</span><br>HSC -St Joseph Hr Sec School</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-contents" id="achievements">
+                        <ul>
+                            <li><span>2025</span><br>2nd Place in Ureka</li>
+                           
+                        </ul>
+                    </div>
+
+                    <div class="tab-contents" id="certificates">
+                        <ul>
+                            <li><span>Infosys</span> - CSS3</li>
+                            <li><span>Infosys</span> -FRONTEND DEVELOPER</li>
+                            <li><span>Infosys</span> - HTML5 - The Language</li>
+                            <li><span>Infosys</span> -JAVA 11</li>
+                            <li><span>Infosys</span> - javascript</li>
+                            <li><span>Infosys</span> -NETWORKING</li>
+                            <li><span>udemy</span> - Web developer</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact">
+        <div class="container">
+            <h1 class="sub-title" style="color: #fff;">Get In Touch</h1>
+            <div class="contact-list">
+                
+                <p><i class="fas fa-phone"></i>8608113558</p>
+                
+                <p><i class="fas fa-envelope"></i> nithishss48@gmail.com</p>
+                
+                <p>
+                    <i class="fab fa-linkedin"></i> LinkedIn: 
+                    <a href="#" target="_blank">https://www.linkedin.com/in/nithish-s-s-81a0212a5</a>
+                </p>
+
+                <p>
+                    <i class="fab fa-github"></i> GitHub: 
+                    <a href="#" target="_blank"> https://github.com/NITHISH0728</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var tablinks = document.getElementsByClassName("tab-links");
+        var tabcontents = document.getElementsByClassName("tab-contents");
+
+        function opentab(tabname){
+            for(tablink of tablinks){
+                tablink.classList.remove("active-link");
+            }
+            for(tabcontent of tabcontents){
+                tabcontent.classList.remove("active-tab");
+            }
+            event.currentTarget.classList.add("active-link");
+            document.getElementById(tabname).classList.add("active-tab");
+        }
+    </script>
+</body>
+</html>
